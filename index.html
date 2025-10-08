@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Performance Tracker: Track & XC</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              'brand-primary': '#00529B',
+              'brand-secondary': '#00A3E0',
+              'brand-accent': '#FFD100',
+              'brand-success': '#28a745',
+              'brand-danger': '#dc3545',
+            },
+          }
+        }
+      }
+    </script>
+    <style>
+      @keyframes card-expand {
+        from {
+          top: var(--start-top);
+          left: var(--start-left);
+          width: var(--start-width);
+          height: var(--start-height);
+          border-radius: 1rem; /* rounded-2xl */
+        }
+        to {
+          top: var(--end-top);
+          left: var(--end-left);
+          width: var(--end-width);
+          height: var(--end-height);
+          border-radius: 0; /* No radius when fullscreen */
+        }
+      }
+      .animate-card-expand {
+        animation: card-expand 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+      }
+
+      @keyframes card-collapse {
+        from {
+          top: var(--start-top);
+          left: var(--start-left);
+          width: var(--start-width);
+          height: var(--start-height);
+          border-radius: 0;
+        }
+        to {
+          top: var(--end-top);
+          left: var(--end-left);
+          width: var(--end-width);
+          height: var(--end-height);
+          border-radius: 1rem;
+        }
+      }
+      .animate-card-collapse {
+        animation: card-collapse 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+      }
+
+      @keyframes content-fade-in {
+        from { opacity: 0; }
+        60% { opacity: 0; }
+        to { opacity: 1; }
+      }
+      
+      @keyframes content-fade-out {
+        from { opacity: 1; }
+        to { opacity: 0; }
+      }
+
+      @keyframes slide-in-left {
+        from {
+          opacity: 0;
+          transform: translateX(-100%);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      @keyframes slide-out-right {
+        from {
+          opacity: 1;
+          transform: translateX(0);
+        }
+        to {
+          opacity: 0;
+          transform: translateX(100%);
+        }
+      }
+
+      .animate-slide-in-left {
+        animation: slide-in-left 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+      }
+
+      .animate-slide-out-right {
+        animation: slide-out-right 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+      }
+
+      /* Base body styles */
+      body {
+        transition: background 0.5s ease-in-out;
+      }
+
+      /* Theme Gradients */
+      .theme-default {
+        background-image: linear-gradient(to bottom right, #1e1b4b, #4c1d95, #86198f);
+      }
+      .theme-sunrise {
+        background-image: linear-gradient(to bottom right, #f97316, #f59e0b, #fde047);
+      }
+      .theme-ocean {
+        background-image: linear-gradient(to bottom right, #0d9488, #0ea5e9, #3b82f6);
+      }
+      .theme-dusk {
+        background-image: linear-gradient(to bottom right, #1f2937, #374151, #4b5563);
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.22.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="text-gray-100">
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
